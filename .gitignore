@@ -1,0 +1,6 @@
+*.zip
+*.vcd
+*.log
+__pycache__/
+.ol2-venv-312/
+layout/runs/

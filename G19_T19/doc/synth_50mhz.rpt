@@ -1,0 +1,522 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2025  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+
+-- Running command `read_verilog -I include rtl/trap_ctrl.v; hierarchy -check -top trap_ctrl; proc; opt; fsm; opt; memory; opt; techmap; opt; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/trap_ctrl.v
+Parsing Verilog input from `rtl/trap_ctrl.v' to AST representation.
+Generating RTLIL representation for module `\trap_ctrl'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \trap_ctrl
+
+2.2. Analyzing design hierarchy..
+Top module:  \trap_ctrl
+Removed 0 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 8 switch rules as full_case in process $proc$rtl/trap_ctrl.v:39$16 in module trap_ctrl.
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 4 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+     1/32: $8\irq_taken[0:0]
+     2/32: $8\trap_tval[15:0]
+     3/32: $8\trap_cause[15:0]
+     4/32: $8\trap_take[0:0]
+     5/32: $7\irq_taken[0:0]
+     6/32: $7\trap_tval[15:0]
+     7/32: $7\trap_cause[15:0]
+     8/32: $7\trap_take[0:0]
+     9/32: $6\trap_tval[15:0]
+    10/32: $6\trap_cause[15:0]
+    11/32: $6\trap_take[0:0]
+    12/32: $6\irq_taken[0:0]
+    13/32: $5\trap_tval[15:0]
+    14/32: $5\trap_cause[15:0]
+    15/32: $5\trap_take[0:0]
+    16/32: $5\irq_taken[0:0]
+    17/32: $4\trap_tval[15:0]
+    18/32: $4\trap_cause[15:0]
+    19/32: $4\trap_take[0:0]
+    20/32: $4\irq_taken[0:0]
+    21/32: $3\trap_tval[15:0]
+    22/32: $3\trap_cause[15:0]
+    23/32: $3\trap_take[0:0]
+    24/32: $3\irq_taken[0:0]
+    25/32: $2\trap_tval[15:0]
+    26/32: $2\trap_cause[15:0]
+    27/32: $2\trap_take[0:0]
+    28/32: $2\irq_taken[0:0]
+    29/32: $1\irq_taken[0:0]
+    30/32: $1\trap_tval[15:0]
+    31/32: $1\trap_cause[15:0]
+    32/32: $1\trap_take[0:0]
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\trap_ctrl.\trap_take' from process `\trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+No latch inferred for signal `\trap_ctrl.\trap_cause' from process `\trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+No latch inferred for signal `\trap_ctrl.\trap_tval' from process `\trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+No latch inferred for signal `\trap_ctrl.\irq_taken' from process `\trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 8 empty switches in `\trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+Removing empty process `trap_ctrl.$proc$rtl/trap_ctrl.v:39$16'.
+Cleaned up 8 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+<suppressed ~1 debug messages>
+
+4. Executing OPT pass (performing simple optimizations).
+
+4.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+4.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \trap_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$447.
+    dead port 2/2 on $mux $procmux$441.
+    dead port 2/2 on $mux $procmux$435.
+    dead port 2/2 on $mux $procmux$429.
+    dead port 2/2 on $mux $procmux$423.
+    dead port 1/2 on $mux $procmux$421.
+    dead port 2/2 on $mux $procmux$414.
+    dead port 1/2 on $mux $procmux$412.
+    dead port 2/2 on $mux $procmux$405.
+    dead port 1/2 on $mux $procmux$403.
+    dead port 2/2 on $mux $procmux$396.
+    dead port 1/2 on $mux $procmux$394.
+    dead port 2/2 on $mux $procmux$387.
+    dead port 1/2 on $mux $procmux$385.
+    dead port 1/2 on $mux $procmux$382.
+    dead port 2/2 on $mux $procmux$375.
+    dead port 1/2 on $mux $procmux$373.
+    dead port 1/2 on $mux $procmux$370.
+    dead port 2/2 on $mux $procmux$363.
+    dead port 1/2 on $mux $procmux$361.
+    dead port 1/2 on $mux $procmux$358.
+    dead port 2/2 on $mux $procmux$351.
+    dead port 1/2 on $mux $procmux$349.
+    dead port 1/2 on $mux $procmux$346.
+    dead port 2/2 on $mux $procmux$339.
+    dead port 1/2 on $mux $procmux$337.
+    dead port 1/2 on $mux $procmux$334.
+    dead port 1/2 on $mux $procmux$331.
+    dead port 2/2 on $mux $procmux$324.
+    dead port 1/2 on $mux $procmux$322.
+    dead port 1/2 on $mux $procmux$319.
+    dead port 1/2 on $mux $procmux$316.
+    dead port 2/2 on $mux $procmux$309.
+    dead port 1/2 on $mux $procmux$307.
+    dead port 1/2 on $mux $procmux$304.
+    dead port 1/2 on $mux $procmux$301.
+    dead port 2/2 on $mux $procmux$294.
+    dead port 1/2 on $mux $procmux$292.
+    dead port 1/2 on $mux $procmux$289.
+    dead port 1/2 on $mux $procmux$286.
+    dead port 2/2 on $mux $procmux$279.
+    dead port 1/2 on $mux $procmux$277.
+    dead port 1/2 on $mux $procmux$274.
+    dead port 1/2 on $mux $procmux$271.
+    dead port 1/2 on $mux $procmux$268.
+    dead port 2/2 on $mux $procmux$261.
+    dead port 1/2 on $mux $procmux$259.
+    dead port 1/2 on $mux $procmux$256.
+    dead port 1/2 on $mux $procmux$253.
+    dead port 1/2 on $mux $procmux$250.
+    dead port 2/2 on $mux $procmux$243.
+    dead port 1/2 on $mux $procmux$241.
+    dead port 1/2 on $mux $procmux$238.
+    dead port 1/2 on $mux $procmux$235.
+    dead port 1/2 on $mux $procmux$232.
+    dead port 2/2 on $mux $procmux$225.
+    dead port 1/2 on $mux $procmux$223.
+    dead port 1/2 on $mux $procmux$220.
+    dead port 1/2 on $mux $procmux$217.
+    dead port 1/2 on $mux $procmux$214.
+    dead port 2/2 on $mux $procmux$207.
+    dead port 1/2 on $mux $procmux$205.
+    dead port 1/2 on $mux $procmux$202.
+    dead port 1/2 on $mux $procmux$199.
+    dead port 1/2 on $mux $procmux$196.
+    dead port 1/2 on $mux $procmux$193.
+    dead port 2/2 on $mux $procmux$186.
+    dead port 1/2 on $mux $procmux$184.
+    dead port 1/2 on $mux $procmux$181.
+    dead port 1/2 on $mux $procmux$178.
+    dead port 1/2 on $mux $procmux$175.
+    dead port 1/2 on $mux $procmux$172.
+    dead port 2/2 on $mux $procmux$165.
+    dead port 1/2 on $mux $procmux$163.
+    dead port 1/2 on $mux $procmux$160.
+    dead port 1/2 on $mux $procmux$157.
+    dead port 1/2 on $mux $procmux$154.
+    dead port 1/2 on $mux $procmux$151.
+    dead port 2/2 on $mux $procmux$144.
+    dead port 1/2 on $mux $procmux$142.
+    dead port 1/2 on $mux $procmux$139.
+    dead port 1/2 on $mux $procmux$136.
+    dead port 1/2 on $mux $procmux$133.
+    dead port 1/2 on $mux $procmux$130.
+    dead port 2/2 on $mux $procmux$123.
+    dead port 1/2 on $mux $procmux$121.
+    dead port 1/2 on $mux $procmux$118.
+    dead port 1/2 on $mux $procmux$115.
+    dead port 1/2 on $mux $procmux$112.
+    dead port 1/2 on $mux $procmux$109.
+    dead port 1/2 on $mux $procmux$106.
+    dead port 2/2 on $mux $procmux$99.
+    dead port 1/2 on $mux $procmux$97.
+    dead port 1/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$91.
+    dead port 1/2 on $mux $procmux$88.
+    dead port 1/2 on $mux $procmux$85.
+    dead port 1/2 on $mux $procmux$82.
+    dead port 2/2 on $mux $procmux$75.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 1/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$67.
+    dead port 1/2 on $mux $procmux$64.
+    dead port 1/2 on $mux $procmux$61.
+    dead port 1/2 on $mux $procmux$58.
+    dead port 2/2 on $mux $procmux$52.
+    dead port 1/2 on $mux $procmux$50.
+    dead port 1/2 on $mux $procmux$47.
+    dead port 1/2 on $mux $procmux$44.
+    dead port 1/2 on $mux $procmux$41.
+    dead port 1/2 on $mux $procmux$38.
+    dead port 1/2 on $mux $procmux$35.
+Removed 112 multiplexer ports.
+<suppressed ~5 debug messages>
+
+4.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \trap_ctrl.
+  Optimizing cells in module \trap_ctrl.
+Performed a total of 2 changes.
+
+4.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+Removed 0 unused cells and 309 unused wires.
+<suppressed ~1 debug messages>
+
+4.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+4.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \trap_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+4.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \trap_ctrl.
+Performed a total of 0 changes.
+
+4.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+4.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+4.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+4.16. Finished OPT passes. (There is nothing left to do.)
+
+5. Executing FSM pass (extract and optimize FSM).
+
+5.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+5.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+5.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+5.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+5.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+5.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+5.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \trap_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \trap_ctrl.
+Performed a total of 0 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+6.9. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY pass.
+
+7.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+7.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+7.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+7.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \trap_ctrl..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~7 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \trap_ctrl.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+8.9. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing TECHMAP pass (map to technology primitives).
+
+9.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/usr/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+9.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+No more expansions possible.
+<suppressed ~128 debug messages>
+
+10. Executing OPT pass (performing simple optimizations).
+
+10.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+<suppressed ~105 debug messages>
+
+10.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \trap_ctrl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \trap_ctrl.
+Performed a total of 0 changes.
+
+10.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+10.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \trap_ctrl..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \trap_ctrl.
+Performed a total of 0 changes.
+
+10.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\trap_ctrl'.
+Removed a total of 0 cells.
+
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \trap_ctrl..
+
+10.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module trap_ctrl.
+
+10.16. Finished OPT passes. (There is nothing left to do.)
+
+11. Printing statistics.
+
+=== trap_ctrl ===
+
+   Number of wires:                 73
+   Number of wire bits:            392
+   Number of public wires:          34
+   Number of public wire bits:     203
+   Number of ports:                 30
+   Number of port bits:            199
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                159
+     $_AND_                         14
+     $_MUX_                        132
+     $_NOT_                          9
+     $_OR_                           4
+
+End of script. Logfile hash: e153aa62d2, CPU: user 0.03s system 0.02s, MEM: 16.64 MB peak
+Yosys 0.52 (git sha1 fee39a3284c90249e1d9684cf6944ffbbcbb8f90)
+Time spent: 24% 11x opt_expr (0 sec), 22% 3x read_verilog (0 sec), ...
+
+--- Summary Note (2026-11-29) ---
+Tool: Yosys 0.52 (generic synthesis; Vivado not installed on WSL2/C: standard paths)
+Cells: 159 total (14 $_AND_, 132 $_MUX_, 9 $_NOT_, 4 $_OR_)
+FPGA LUT / FF / BRAM / DSP / 50 MHz worst path: Not generated (no Vivado run)
